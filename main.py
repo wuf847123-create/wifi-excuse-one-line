@@ -26,6 +26,8 @@ LINE = (
 def main() -> None:
     # Guard the entry contract: exactly one line, at most 200 characters.
     assert "\n" not in LINE and 1 <= len(LINE) <= 200
+    # No stray padding: the graded line must match stdout byte for byte.
+    assert LINE == LINE.strip() and len(LINE) == 147
     print(LINE)
     # Write the line where the grader looks for it.
     import os
